@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Gobble Escape! — A Turkey Run Game</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #2b1a0c; }
+  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  /* Read aloud, never shown: the status line screen readers announce. */
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .touch-btn {
+    position: fixed; bottom: 18px; z-index: 10;
+    width: 76px; height: 76px; border-radius: 50%;
+    border: 3px solid rgba(255, 246, 224, 0.85);
+    background: rgba(43, 26, 12, 0.55); color: #fff6e0;
+    font: 700 13px/1.1 system-ui, sans-serif; text-align: center;
+    display: none; align-items: center; justify-content: center;
+    user-select: none; -webkit-user-select: none; touch-action: none; cursor: pointer;
+  }
+  /* Shown only on touch devices (main.js adds the class after detecting one):
+     on a desktop the keyboard is the way to play, and the buttons would only
+     cover the HUD in screenshots. */
+  body.touch .touch-btn { display: flex; }
+  .touch-btn:active { background: rgba(232, 163, 60, 0.75); }
+  #btn-jump { right: 18px; }
+  #btn-duck { right: 108px; }
+  #btn-dash { left: 18px; }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="Gobble Escape: a turkey runs from the farmer. Jump with Space or tap, duck with Down, dash with Shift."></canvas>
+<button id="btn-jump" class="touch-btn" aria-label="Jump">JUMP</button>
+<button id="btn-duck" class="touch-btn" aria-label="Duck and hide">DUCK</button>
+<button id="btn-dash" class="touch-btn" aria-label="Dash">DASH</button>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
